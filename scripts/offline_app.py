@@ -442,16 +442,14 @@ class OfflineApp:
             # Process with external mask
             mask_outputs, id_batch, empty_frame_list = process_image_with_mask(self.sam3_3d_body_model, batch_images, batch_masks, idx_path, idx_dict, mhr_shape_scale_dict, occ_dict)
             
-            num_empth_ids = 0
             for frame_id in range(len(batch_images)):
                 image_path = batch_images[frame_id]
                 if frame_id in empty_frame_list:
                     mask_output = None
                     id_current = None
-                    num_empth_ids += 1
                 else:
-                    mask_output = mask_outputs[frame_id-num_empth_ids]
-                    id_current = id_batch[frame_id-num_empth_ids]
+                    mask_output = mask_outputs[frame_id]
+                    id_current = id_batch[frame_id]
                 img = cv2.imread(image_path)
                 rend_img = visualize_sample_together(img, mask_output, self.sam3_3d_body_model.faces, id_current)
                 cv2.imwrite(
